@@ -1,0 +1,237 @@
+.world-card { cursor: pointer; }
+.world-art > span { display: none; }
+
+.game { width: min(620px, 95vw); max-height: 94vh; padding: 0; border: 1px solid #6d4a78; border-radius: 26px; background: linear-gradient(165deg, #2b1b3d, #4a2748); color: #fff4f2; font-family: 'Poppins', sans-serif; box-shadow: 0 24px 70px #0008; }
+.game::backdrop { background: #160d22d9; backdrop-filter: blur(5px); }
+.game-box { display: flex; flex-direction: column; gap: .75rem; padding: 1.25rem; }
+.game-box > * { flex-shrink: 0; }
+.game h2 { margin: 0; font: 600 1.7rem 'Playfair Display', serif; color: #ffc9d6; }
+.game p { margin: 0; }
+.game input, .choice { font: inherit; color: inherit; padding: .8rem 1rem; border: 1px solid #a9799f; border-radius: 14px; background: #ffffff14; }
+.choice { cursor: pointer; text-align: left; transition: background .15s, transform .15s; }
+.choice:hover:not(:disabled), .choice[aria-pressed="true"] { background: #e7739a; color: #24102a; transform: translateX(4px); }
+.choice:disabled { opacity: .45; cursor: not-allowed; }
+.game :focus-visible { outline: 3px solid #ffd479; outline-offset: 2px; }
+.quiet { border-style: dashed; }
+.pick-row { display: flex; gap: .5rem; flex-wrap: wrap; }
+.game-close { align-self: flex-end; border: 0; background: none; color: inherit; cursor: pointer; }
+.hud { display: flex; justify-content: space-between; align-items: center; }
+.hearts { color: #ff6f91; font-size: 1.7rem; letter-spacing: .15em; }
+.world-scene { width: 100%; height: 230px; object-fit: cover; border-radius: 18px; }
+.map-art { display: block; width: 100%; height: 100px; object-fit: cover; border-radius: 10px; margin-bottom: .5rem; }
+.character { display: flex; align-items: flex-end; gap: .8rem; margin: -80px 0 -8px 16px; position: relative; animation: pop .4s ease-out; }
+.face { width: 110px; height: 140px; object-fit: cover; object-position: top; border: 3px solid #ffc9d6; border-radius: 55px 55px 14px 14px; background: #fdebef; }
+.character figcaption { margin-bottom: 14px; padding: .25rem .7rem; border-radius: 8px; background: #ffc9d6; color: #2b1b3d; font-size: .8rem; }
+.dialogue { padding: 1rem 1.2rem; border-radius: 18px; background: #fffaf7; color: #3d2b33; }
+.game .dialogue h2 { color: #a63d67; font-size: 1.2rem; }
+.game-line { line-height: 1.7; animation: pop .5s ease-out; }
+.bubble { align-self: flex-start; max-width: 85%; padding: .55rem .9rem; border-radius: 16px 16px 16px 4px; background: #ffffff1f; }
+.bubble.you { align-self: flex-end; border-radius: 16px 16px 4px 16px; background: #e7739a; color: #24102a; }
+.stats { display: flex; justify-content: center; gap: .5rem; flex-wrap: wrap; font-size: .75rem; text-transform: capitalize; }
+.stats span { padding: .2rem .7rem; border: 1px solid #a9799f; border-radius: 99px; }
+.result { display: grid; gap: .6rem; padding: 1.5rem; border-radius: 20px; text-align: center; animation: pop .6s ease-out; }
+.win { background: #ffe3a8; color: #3d2b33; }
+.lose { background: #24263f; border: 1px solid #7c86b5; }
+.game .win h2 { color: #8c2f57; font-size: 2.2rem; }
+.game .lose h2 { color: #b9c3f0; font-size: 2.2rem; }
+@keyframes pop { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { .game * { animation: none !important; transition: none !important; } }
+
+/* New character gallery */
+.cast-section{background:#f8eeee}.cast-intro{margin:0 0 32px}.cast-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.cast-card{background:#fffdfb;border:1px solid #f0dfdf;padding:9px;box-shadow:0 12px 28px #73535a12;transition:transform .25s,box-shadow .25s}.cast-card:hover{transform:translateY(-6px);box-shadow:0 18px 35px #73535a20}.cast-card img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 25%;display:block;border-radius:5px}.cast-card div{padding:13px 7px 8px}.cast-card span,.route-role{font-size:9px;letter-spacing:1.3px;color:#b77f8d;font-weight:600}.cast-card h3{font:600 20px 'Playfair Display',serif;color:#51434b;margin:7px 0}.cast-card p{font-size:10px;line-height:1.8;color:#897a80;margin:0}.cast-note{font-size:10px;color:#897a80;text-align:center;margin-top:24px}.route-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.route-card{display:grid;grid-template-columns:78px 1fr;grid-template-rows:auto auto auto;column-gap:12px;align-items:center;text-align:left;padding:10px;border:1px solid #d9b8c6;border-radius:14px;background:#fffaf7;color:#51434b;cursor:pointer}.route-card .route-face{grid-row:1/4;width:78px;height:95px;object-fit:cover;border-radius:10px}.route-card strong{font:600 17px 'Playfair Display',serif}.route-card small{font-size:10px;line-height:1.5;color:#897a80}.route-card:hover{background:#f8e8e8;transform:translateY(-2px)}.route-portrait{width:100%;height:230px;object-fit:cover;object-position:center 25%;border-radius:16px}.game .route-role{font-size:9px}.game .dialogue{line-height:1.7}
+@media(max-width:900px){.cast-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.cast-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.route-list{grid-template-columns:1fr}.route-card{grid-template-columns:70px 1fr}.route-card .route-face{width:70px;height:88px}}
+
+/* Game modal now matches the soft Pinterest scrapbook visual system */
+.game{border:1px solid #e8cbd2;border-radius:22px;background:linear-gradient(155deg,#fffaf5,#f7e9ed 58%,#eee7f2);color:#51434a;box-shadow:0 28px 90px #3c263b45}
+.game::backdrop{background:#34253899;backdrop-filter:blur(7px)}
+.game-box{gap:.85rem;padding:clamp(1rem,3vw,1.5rem)}
+.game h2{color:#654b59;font-size:clamp(1.4rem,3vw,1.85rem)}
+.game p{line-height:1.7;color:#786a72}
+.game input,.choice{color:#51434a;border:1px solid #e5cbd1;background:#fffdfb}
+.choice{border-radius:13px;box-shadow:0 4px 12px #77515b0a;transition:background .2s,transform .2s,box-shadow .2s}
+.choice:hover:not(:disabled),.choice[aria-pressed="true"]{background:#ead9e9;color:#51404b;box-shadow:0 7px 18px #77515b18}
+.game-close{color:#806c76;font-size:14px}
+.dialogue{background:#fffdfb;border:1px solid #f0dfe0;box-shadow:0 8px 20px #76545a0a}
+.game .dialogue h2{color:#a66d80}.game-line{color:#65545d}
+.bubble{background:#eee5ef;color:#51434a}.bubble.you{background:#e9cbd4;color:#51404b}
+.hearts{color:#c87991}.stats span{border-color:#e3cbd3;background:#fffaf7;color:#79616d}
+.character{margin:0;align-items:center}.face{width:94px;height:112px;border:3px solid #fff;box-shadow:0 5px 18px #67475025;border-radius:48px 48px 12px 12px}.character figcaption{background:#f0dce3;color:#715564}
+.world-scene{height:clamp(150px,28vw,230px);border:5px solid #fff;box-shadow:0 8px 25px #76545a18}
+.map-art{height:105px;border:3px solid #fff;box-shadow:0 4px 12px #76545a13}
+.route-list{gap:12px}.route-card{border-color:#ead4d9;background:#fffdfb;box-shadow:0 5px 16px #76545a0b}.route-card:hover{background:#f9edef;box-shadow:0 10px 22px #76545a18}.route-card strong{color:#654b59}.route-portrait{height:clamp(190px,38vw,270px);border:5px solid #fff;box-shadow:0 10px 28px #76545a1c}
+.result{border:1px solid #ead3d7}.win{background:#edf1e7}.lose{background:#f2e9f3;color:#51434a}.game .lose h2{color:#9b6b80}
+@media(max-width:480px){.game{width:96vw;max-height:96vh;border-radius:17px}.game-box{padding:14px}.route-card{grid-template-columns:64px 1fr}.route-card .route-face{width:64px;height:82px}}
+
+/* Character route chapters and progress */
+.route-progress{height:7px;border-radius:99px;background:#f0e2e6;overflow:hidden;margin:-.35rem 0 .25rem}.route-progress span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c58ba0,#a99abb);transition:width .3s ease}.chapter-label{font:600 .8rem 'Poppins',sans-serif;color:#a66d80;letter-spacing:.04em}.route-status{display:inline-block;margin-top:5px;color:#a66d80!important;font-weight:600}.memory-saved{padding:10px 13px;border-radius:12px;background:#edf1e7;color:#66745f!important;font-size:.85rem}.route-card{transition:transform .2s,box-shadow .2s}.route-card:focus-visible,.cast-play:focus-visible{outline:3px solid #bd8ca0;outline-offset:3px}
+@media(max-width:480px){.route-portrait{height:200px}}
+
+/* Complete story hub + ten-episode gameplay */
+.game{overflow-y:auto;overscroll-behavior:contain}
+.game-box{min-height:100%;max-height:none}
+.hub-heading{padding:.2rem 0 .4rem}
+.hub-heading h2{margin:.25rem 0}
+.story-card{min-height:120px}
+.story-card .route-face{object-position:center 22%;box-shadow:0 4px 14px #73535a20}
+.route-status{font-weight:600!important;color:#a66d80!important}
+.story-topline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.66rem;letter-spacing:.09em;color:#a66d80;font-weight:700}
+.episode-progress{height:8px;background:#eadde3;border-radius:20px;overflow:hidden}
+.episode-progress span{display:block;height:100%;background:linear-gradient(90deg,#c48ca1,#9c91b7);border-radius:20px;transition:width .35s ease}
+.episode-stage{position:relative;overflow:hidden;padding:1rem 1.1rem 1.2rem;background:linear-gradient(145deg,#fffdfb,#f6e9ed);border:1px solid #efdee2;border-radius:20px;box-shadow:0 12px 28px #76545a10}
+.episode-character{float:right;width:112px;height:145px;object-fit:cover;object-position:center 20%;border:4px solid white;border-radius:60px 60px 15px 15px;margin:0 0 .7rem 1rem;box-shadow:0 8px 22px #76545a20;animation:character-arrive .55s ease both}
+.scene-kicker{font-size:.62rem!important;letter-spacing:.12em;color:#b17d91!important;font-weight:700}
+.episode-stage h2{margin:.35rem 0 .65rem;max-width:90%}
+.episode-copy{font-size:.86rem;line-height:1.9!important;color:#665761!important;white-space:normal}
+.speaker-label{font-size:.72rem!important;color:#a66d80!important;font-weight:700;letter-spacing:.04em;margin:.15rem 0}
+.episode-choices{display:grid;gap:.55rem}
+.episode-choices .choice{padding:1rem 1.05rem;font-size:.82rem;line-height:1.55}
+.meter{display:grid;gap:.3rem}
+.meter-top{display:flex;justify-content:space-between;font-size:.68rem;color:#88727e}
+.meter-top strong{color:#765565}
+.meter-track{height:8px;background:#eadde3;border-radius:20px;overflow:hidden}
+.meter-track span{display:block;height:100%;border-radius:20px;transition:width .3s ease}
+.trust-fill{background:linear-gradient(90deg,#d18da3,#a878a7)}
+.life-fill{background:linear-gradient(90deg,#d8a17f,#c87991)}
+.ending-portrait{width:100%;height:175px;object-fit:cover;object-position:center 25%;border-radius:14px;border:4px solid #fff;margin-bottom:.4rem}
+.result{overflow:hidden}
+.result h2{margin:.2rem 0}
+.memory-list{display:grid;gap:.5rem}
+.memory-entry{padding:.8rem 1rem;background:#fffdfb;border:1px solid #efdee2;border-radius:12px;margin:0}
+.game .choice.quiet{background:transparent;border-style:dashed;box-shadow:none}
+@keyframes character-arrive{from{opacity:0;transform:translateX(18px) scale(.96)}to{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes scene-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.episode-stage{animation:scene-enter .4s ease both}
+@media(max-width:560px){
+ .episode-character{width:84px;height:112px;margin-left:.65rem}
+ .episode-stage{padding:.85rem}
+ .episode-copy{font-size:.8rem}
+ .story-topline{font-size:.58rem}
+ .route-card small{font-size:.65rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .episode-stage,.episode-character{animation:none}
+ .episode-progress span,.meter-track span{transition:none}
+}
+
+.game-hint{font-size:.68rem!important;color:#9a818d!important;text-align:center;margin:0}
+
+/* Character creator refresh — avatar, personality and outfit studio */
+.game{background:linear-gradient(150deg,#fffaf6,#f7e9ee 58%,#f0eaf5);color:#51434b;border:1px solid #e8cbd4;box-shadow:0 28px 90px #50354444}
+.game::backdrop{background:#241722aa;backdrop-filter:blur(9px)}
+.game-box{gap:1rem;padding:clamp(1rem,3vw,1.55rem);max-height:92vh;overflow:auto}
+.game h2{color:#604756;font-size:clamp(1.45rem,4vw,2rem)}
+.game p{color:#7f6c77;line-height:1.65;font-size:.84rem}
+.game input{width:100%;box-sizing:border-box;background:#fffdfb;color:#51434b;border:1px solid #e5cbd2;border-radius:13px;padding:.9rem 1rem}
+.game .choice{color:#604756;background:#fffdfb;border:1px solid #ead5dc}
+.game .choice:hover:not(:disabled),.game .choice[aria-pressed="true"]{background:#f0dce4;color:#634457;border-color:#cf9eaf;transform:translateY(-2px)}
+.game .game-close{color:#9b7887;font-size:1rem}
+.game .game-box>.choice:not(.quiet){background:linear-gradient(110deg,#b8798b,#92738e);border:0;color:white;text-align:center;font-weight:600;padding:1rem;border-radius:999px;box-shadow:0 9px 20px #b8798b30}
+.game .game-box>.choice:not(.quiet):hover{background:linear-gradient(110deg,#a96d82,#80627e);color:white}
+.creator-label{font-size:.72rem!important;letter-spacing:.11em;text-transform:uppercase;color:#a06f83!important;font-weight:600}
+.custom-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
+.pick-card{display:grid;justify-items:center;align-content:start;gap:.3rem;min-height:92px;padding:.7rem .45rem!important;text-align:center!important;border-radius:14px!important;white-space:normal}
+.pick-card .pick-icon{font-size:1.35rem;line-height:1.2}
+.pick-card strong{font-size:.73rem;font-weight:600}
+.pick-card small{font-size:.58rem;line-height:1.4;color:#8e7a84}
+.pick-card[aria-pressed="true"]{box-shadow:inset 0 0 0 1px #c58da0,0 7px 18px #b8798b20;background:linear-gradient(145deg,#fff,#f5e3e9)!important}
+.avatar-preview{--avatar-accent:#e8cbd4;display:flex;align-items:center;gap:.85rem;padding:1rem;border:1px solid #ead5dc;border-radius:17px;background:linear-gradient(120deg,#fffdfb,var(--avatar-accent));box-shadow:0 10px 25px #76545a0d}
+.avatar-face{display:grid;place-items:center;width:58px;height:58px;flex:0 0 58px;border-radius:50%;background:#fffaf5;border:3px solid #fff;box-shadow:0 4px 15px #76545a18;font-size:2rem}
+.avatar-preview-copy{display:grid;gap:.2rem}.avatar-preview strong{font:600 1.05rem 'Playfair Display',serif;color:#5a4551}.avatar-preview small{font-size:.68rem;color:#816b77}
+.hub-player-profile{display:flex;align-items:center;gap:.7rem;padding:.75rem 1rem;border:1px solid #ead5dc;border-radius:15px;background:#fffdfb}
+.hub-avatar{display:grid;place-items:center;width:43px;height:43px;border-radius:50%;background:#f5e5ea;font-size:1.5rem}
+.hub-profile-name{font:600 .95rem 'Playfair Display',serif;color:#614a58;flex:1}
+.hub-player-profile small{font-size:.62rem;color:#9a7a88}
+.player-scene-tag{display:inline-flex;align-self:flex-start;margin:.25rem 0 .4rem;padding:.4rem .7rem;border:1px solid #ead5dc;border-radius:999px;background:#fff8f5;color:#896477;font-size:.65rem;font-weight:500}
+@media(max-width:480px){.custom-picks{gap:.4rem}.pick-card{min-height:85px;padding:.6rem .25rem!important}.pick-card small{font-size:.53rem}.avatar-preview{padding:.75rem}}
+.avatar-outfit{position:relative;margin-left:-1.15rem;margin-top:2rem;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#fffdfb;border:2px solid white;box-shadow:0 3px 10px #76545a20;font-size:.85rem}
+
+/* Scene-by-scene visual novel experience */
+.game{width:min(780px,96vw);max-height:94vh;overflow:hidden}
+.game-box{max-height:91vh;overflow-y:auto;overscroll-behavior:contain;gap:1rem}
+.cinema-scene{position:relative;min-height:210px;display:flex;align-items:flex-end;justify-content:flex-end;padding:1rem 1.2rem;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 75% 20%,#e8c7d5,#ad879e 55%,#59445f);box-shadow:inset 0 -80px 90px #2c1d35aa}
+.episode-character{width:150px;height:205px;object-fit:cover;object-position:center 18%;border:4px solid #fff8f5;border-radius:90px 90px 12px 12px;box-shadow:0 15px 35px #24172b55;animation:cinema-character-in .55s cubic-bezier(.2,.7,.2,1) both}
+.player-scene-tag{font-size:.66rem!important;letter-spacing:.04em}
+.episode-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#a47c8d;font:600 .56rem 'Poppins',sans-serif;letter-spacing:.13em}
+.dialogue-card{position:relative;padding:1.15rem 1.25rem;border:1px solid #ead6dd;border-radius:17px;background:linear-gradient(145deg,#fffdfb,#f8eef0);box-shadow:0 12px 28px #76545a0b;animation:dialogue-arrive .35s ease both}
+.dialogue-card.is-dialogue{background:linear-gradient(145deg,#fffdfb,#f1e8f2);border-left:4px solid #bd8ba1}
+.dialogue-card.is-narration{background:linear-gradient(145deg,#fffaf3,#f6e9e8);border-left:4px solid #d4b28d}
+.dialogue-card .speaker-label{display:block;margin-bottom:.55rem;font-size:.62rem!important;letter-spacing:.16em;text-transform:uppercase}
+.dialogue-card .episode-copy{white-space:pre-line;font:400 .92rem/2 'Poppins',sans-serif;color:#5f505a!important;max-width:68ch}
+.story-controls{display:grid;gap:.75rem}
+.story-controls .next-scene{display:flex;justify-content:center;text-align:center;background:linear-gradient(110deg,#b8798b,#92738e)!important;color:white!important;border:0!important;padding:1rem!important;border-radius:999px!important}
+.choice-kicker{font-size:.6rem!important;letter-spacing:.13em;color:#a06f83!important;font-weight:700}
+.episode-choices{display:grid;gap:.6rem}
+.episode-choices .choice{padding:1rem 1.1rem;line-height:1.6}
+.story-topline{font-size:.62rem;letter-spacing:.12em}
+.episode-progress{height:7px}
+@keyframes cinema-character-in{from{opacity:0;transform:translateX(35px) translateY(12px) scale(.94)}to{opacity:1;transform:translateX(0) translateY(0) scale(1)}}
+@keyframes dialogue-arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:560px){.game{width:96vw;max-height:96vh}.game-box{max-height:94vh;padding:13px}.cinema-scene{min-height:160px;padding:.65rem}.episode-character{width:112px;height:155px}.dialogue-card{padding:.9rem}.dialogue-card .episode-copy{font-size:.82rem;line-height:1.85}.episode-meta{font-size:.48rem}}
+@media(prefers-reduced-motion:reduce){.episode-character,.dialogue-card{animation:none}}
+
+/* Pinterest outfit studio */
+.outfit-studio-preview{display:grid;justify-items:center;gap:.4rem;padding:1.25rem;border:1px solid #ead5dc;border-radius:18px;background:#fffdfb;text-align:center;transition:background .2s}.studio-look-icon{display:grid;place-items:center;width:74px;height:74px;border-radius:50%;background:#ffffffb8;border:4px solid #fff;box-shadow:0 6px 20px #76545a16;font-size:2.3rem}.outfit-studio-preview strong{font:600 1.25rem 'Playfair Display',serif;color:#654b59}.outfit-studio-preview p{font-size:.75rem}.outfit-studio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}.outfit-tile{display:grid;justify-items:center;gap:.35rem;padding:.8rem .45rem!important;border:1px solid #ead5dc!important;border-radius:14px!important;background:#fffdfb!important;color:#65515c!important;text-align:center!important;white-space:normal}.outfit-tile>span{font-size:1.5rem}.outfit-tile strong{font-size:.72rem}.outfit-tile small{font-size:.58rem;line-height:1.45;color:#927d87}.outfit-tile[aria-pressed=true]{background:#f8e8ed!important;box-shadow:inset 0 0 0 2px #c58da0}.outfit-tile:hover{transform:translateY(-2px)}
+@media(max-width:480px){.outfit-studio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* More frequent player dialogue moments */
+.dialogue-option{display:flex;align-items:center;gap:.65rem;padding:1rem 1.05rem!important;background:linear-gradient(120deg,#fffdfb,#f8edf1)!important;border:1px solid #e7cbd6!important;border-radius:15px!important;line-height:1.55!important;font-size:.84rem!important;box-shadow:0 5px 14px #76545a0b!important}
+.dialogue-option:hover{background:linear-gradient(120deg,#f9e8ee,#eee5f2)!important;border-color:#c995aa!important;transform:translateY(-2px)!important}
+.episode-choices .choice-kicker{margin:.1rem 0 .2rem}
+
+/* Memory diary cards */
+.memory-list{display:grid;gap:12px;max-height:48vh;overflow:auto;padding:4px 3px}
+.memory-card{padding:14px 16px;border:1px solid #ead9df;border-radius:13px;background:linear-gradient(135deg,#fffdf9,#fbf0f3);box-shadow:0 7px 20px #71515c0b}
+.memory-card p{margin:8px 0;color:#604b57;line-height:1.65}
+.memory-meta{display:block;color:#a66d84;font-size:9px;letter-spacing:.1em;font-weight:700}
+.memory-date{display:block;color:#9b8991;font-size:10px}
+
+/* Real-photo outfit lookbook */
+.outfit-studio-preview{overflow:hidden;padding:14px 14px 18px!important;gap:9px!important}
+.studio-look-image{display:block;width:min(100%,330px);height:300px;object-fit:cover;object-position:center 25%;border-radius:13px;box-shadow:0 12px 28px #5f43521c}
+.studio-look-icon{width:42px;height:42px;font-size:1.3rem}
+.outfit-studio-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px!important}
+.outfit-tile{display:flex!important;flex-direction:column;align-items:stretch!important;overflow:hidden;padding:7px!important;gap:7px!important;text-align:left!important}
+.outfit-thumb{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 22%;border-radius:9px}
+.outfit-tile strong{font-size:.78rem!important;padding:0 4px}
+.outfit-tile small{font-size:.62rem!important;padding:0 4px 5px;text-align:left}
+.outfit-tile[aria-pressed=true]{outline:2px solid #bd718d;outline-offset:1px;background:#fff7fa!important}
+@media(max-width:560px){.outfit-studio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-look-image{height:235px}}
+
+/* Personality Compass */
+.personality-quiz-launch{display:block;width:100%;margin:.35rem 0 .8rem;padding:.85rem 1rem;border:1px dashed #c58ba0;border-radius:14px;background:linear-gradient(110deg,#fff5f5,#f2eaf4);color:#8c5c72;font:600 .88rem 'Poppins',sans-serif;cursor:pointer;text-align:center;transition:transform .2s,box-shadow .2s}
+.personality-quiz-launch:hover{transform:translateY(-2px);box-shadow:0 8px 20px #8b5e7218}
+
+/* Episode screen refresh — balanced cinematic layout */
+.story-topline{align-items:center;padding:0 .15rem;color:#956d7f;font-size:.68rem;letter-spacing:.09em}
+.story-topline span:first-child{max-width:68%;line-height:1.5}
+.story-topline span:last-child{padding:.38rem .65rem;border:1px solid #ead4dc;border-radius:999px;background:#fffaf8;white-space:nowrap}
+.episode-progress{height:8px;margin-top:-.35rem;background:#eee1e6;box-shadow:inset 0 1px 2px #76545a0d}
+.episode-progress span{background:linear-gradient(90deg,#c58da0,#9c83a7,#d5a8a7)}
+.cinema-scene{min-height:238px;display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,31%);align-items:stretch;gap:1rem;padding:1rem 1.1rem 0 1.35rem;background:linear-gradient(125deg,#f6e8eb 0%,#e8cbd6 48%,#b18ba4 100%);box-shadow:inset 0 -35px 55px #72546c18,0 12px 28px #76545a12}
+.cinema-scene::before{content:"";position:absolute;width:190px;height:190px;left:28%;top:-105px;border:1px solid #fff8;border-radius:50%;box-shadow:0 0 0 22px #ffffff13,0 0 0 46px #ffffff0c;pointer-events:none}
+.cinema-scene-copy{position:relative;z-index:1;align-self:center;display:flex;flex-direction:column;align-items:flex-start;gap:.55rem;padding:.7rem 0 1.25rem;min-width:0}
+.scene-eyebrow{font-size:.57rem;font-weight:700;letter-spacing:.18em;color:#986b82}
+.scene-role{font-size:.62rem!important;line-height:1.5!important;letter-spacing:.1em;text-transform:uppercase;color:#876879!important;font-weight:600}
+.game .scene-title{max-width:14ch;font:600 clamp(1.45rem,3.2vw,2.2rem)/1.12 'Playfair Display',serif;color:#60495a;letter-spacing:-.02em}
+.scene-location{display:inline-flex;align-items:center;gap:.35rem;margin-top:.2rem;padding:.4rem .7rem;border:1px solid #fff9;border-radius:999px;background:#fff8;color:#73586a;font-size:.65rem;font-weight:500}
+.episode-character{align-self:end;justify-self:end;width:100%;height:220px;max-width:205px;object-fit:cover;object-position:center 16%;border:4px solid #fffaf8;border-bottom:0;border-radius:105px 105px 10px 10px;box-shadow:0 14px 30px #4d354744;animation:cinema-character-in .55s cubic-bezier(.2,.7,.2,1) both}
+.player-scene-tag{align-self:flex-start;margin:-.35rem 0 0;padding:.48rem .8rem;border:1px solid #ead5dc;border-radius:999px;background:#fffdfb;color:#806578;font-size:.66rem!important;box-shadow:0 4px 12px #76545a0a}
+.episode-meta{padding:.1rem .15rem;color:#967c89;font-size:.6rem;letter-spacing:.1em}
+.dialogue-card{padding:1.15rem 1.25rem;border-radius:18px;box-shadow:0 10px 24px #76545a0d}
+.dialogue-card .speaker-label{color:#a36f85;font-size:.65rem!important}
+.dialogue-card .episode-copy{font-size:.9rem;line-height:1.85;max-width:72ch}
+.story-controls{gap:.7rem}
+.episode-choices .choice{min-height:54px;border-radius:15px;padding: .9rem 1.05rem;}
+.story-controls .next-scene{min-height:52px;letter-spacing:.02em;box-shadow:0 8px 18px #9a6e811f}
+@media(max-width:560px){
+ .cinema-scene{min-height:190px;grid-template-columns:minmax(0,1fr) 36%;gap:.5rem;padding:.75rem .7rem 0 .9rem;border-radius:17px}
+ .cinema-scene-copy{gap:.4rem;padding:.4rem 0 .9rem}
+ .scene-eyebrow{font-size:.48rem;letter-spacing:.12em}
+ .scene-role{font-size:.5rem!important}
+ .game .scene-title{font-size:1.35rem;max-width:12ch}
+ .scene-location{font-size:.55rem;padding:.32rem .5rem}
+ .episode-character{height:175px;max-width:145px;border-width:3px;border-bottom:0}
+ .player-scene-tag{font-size:.58rem!important;line-height:1.5}
+ .dialogue-card .episode-copy{font-size:.82rem;line-height:1.8}
+}
+@media(max-width:360px){.cinema-scene{grid-template-columns:minmax(0,1fr) 34%;}.game .scene-title{font-size:1.2rem}.episode-character{height:155px}}
